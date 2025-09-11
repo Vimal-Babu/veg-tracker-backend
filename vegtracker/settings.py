@@ -23,9 +23,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-sz94-+cdl1_rob!*$$g^u)i_(htays$l)6jyjbptmq093t03&d'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
+import os 
+
+render_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 ALLOWED_HOSTS = ["192.168.1.36", "localhost", "127.0.0.1"]
+if render_host:
+    ALLOWED_HOSTS.append(render_host)
 
 
 # Application definition
