@@ -18,12 +18,16 @@ from django.contrib import admin
 from django.urls import path,include
 from rest_framework.routers import DefaultRouter
 from expenses.views import ExpenseViewSet
+from django.http import JsonResponse
 
 router = DefaultRouter()
 router.register(r'expenses',ExpenseViewSet)
 
+def home(request):
+    return JsonResponse({"message": "Vegitabel Tracker API is Live  🚀 "})
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/',include(router.urls)),
-    #path('',include('expenses.urls')),
+    path('',home),
 ]
